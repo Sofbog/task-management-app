@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Git
+.git
+.gitignore
+
+# Docs
+*.md
+
+# Environment
+.env
+.env.local
+
+# Docker
+Dockerfile*
+.docker/
+
+# Type checking
+.mypy_cache/

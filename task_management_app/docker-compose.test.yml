@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  database-test:
+    image: postgres:15-alpine
+    container_name: task_database_test
+    environment:
+      POSTGRES_DB: taskdb_test
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpassword
+    ports:
+      - "5433:5432"
+    networks:
+      - task-network-test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskuser -d taskdb_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend-test:
+    build: ./backend
+    container_name: task_backend_test
+    environment:
+      DATABASE_URL: postgresql://taskuser:taskpassword@database-test:5432/taskdb_test
+      JWT_SECRET_KEY: test-secret-key
+      TESTING: "true"
+    ports:
+      - "5001:5000"
+    depends_on:
+      database-test:
+        condition: service_healthy
+    networks:
+      - task-network-test
+
+  frontend-test:
+    build: ./frontend
+    container_name: task_frontend_test
+    environment:
+      REACT_APP_API_URL: http://localhost:5001
+      CI: "true"
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend-test
+    networks:
+      - task-network-test
+
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: task_selenium
+    ports:
+      - "4444:4444"
+    shm_size: 2gb
+    networks:
+      - task-network-test
+
+networks:
+  task-network-test:
+    driver: bridge

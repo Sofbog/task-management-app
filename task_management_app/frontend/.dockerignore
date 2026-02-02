@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.npm
+
+# Build
+build/
+dist/
+
+# Test
+coverage/
+*.test.js
+*.spec.js
+__tests__/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# Git
+.git
+.gitignore
+
+# Docs
+*.md
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+Dockerfile*
+.docker/

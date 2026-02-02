@@ -1,0 +1,20 @@
+filebeat.inputs:
+  - type: container
+    paths:
+      - '/var/lib/docker/containers/*/*.log'
+    json.keys_under_root: true
+    json.add_error_key: false
+    json.ignore_decoding_error: true
+    json.message_key: message
+
+processors:
+  - add_host_metadata: ~
+  - add_docker_metadata:
+      host: "unix:///var/run/docker.sock"
+      match_source: true
+      match_source_index: 4
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
